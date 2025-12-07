@@ -1,0 +1,257 @@
+\documentclass[11pt, a4paper]{article}
+
+% 1. 字体设置
+\usepackage{fontspec}
+\setmainfont{Cambria}
+
+% 姓名字体
+\newfontfamily{\namefont}{Cambria}[
+  BoldFont = {Cambria Bold},
+  BoldFeatures = {FakeBold=2}
+]
+% 大小标题字体
+\newfontfamily{\titlefont}{Cambria}[
+  BoldFont = {Cambria Bold},
+  BoldFeatures = {FakeBold=1}
+]
+
+% 2. 引入FontAwesome图标库
+\usepackage{fontawesome5}
+
+% 3. 页面与布局设置
+\usepackage[margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+}
+
+\setlength{\parskip}{0.25em}
+\pagestyle{empty}
+
+% 4. 定义图标链接命令
+\newcommand{\socialicon}[1]{\raisebox{-0.1em}{#1}}
+\newcommand{\github}[1]{\socialicon{\faGithub} \href{https://github.com/#1}{#1}}
+\newcommand{\email}[1]{\socialicon{\faEnvelope} \href{mailto:#1}{#1}}
+\newcommand{\phone}[1]{\socialicon{\faPhone} #1}
+\newcommand{\university}[1]{\socialicon{\faUniversity} #1}
+
+% 5. 全局列表格式
+\setlist[itemize]{leftmargin=1.5em, label=\textbullet, nosep, topsep=1pt, itemsep=0pt, labelsep=0.5em}
+\setlist[enumerate]{leftmargin=1.5em, nosep, topsep=1pt, itemsep=0pt, labelsep=0.5em}
+
+% 6. 自定义标题格式
+\titleformat{\section}
+  {\namefont\bfseries\fontsize{22}{24}\selectfont\raggedright}
+  {}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+
+\titleformat{\subsection}
+  {\titlefont\bfseries\fontsize{14}{16}\selectfont\raggedright}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{1pt}
+
+\newcommand{\subsectionwithline}[1]{%
+  \subsection*{#1}%
+  \vspace{-4pt}%
+  \noindent\rule{\textwidth}{0.5pt}%
+  \vspace{2pt}%
+}
+
+% 7. 重构简历条目命令
+\newcommand{\cvlineitem}[3]{%
+  \vspace{3pt}%
+  \noindent%
+  \begin{tabular}{@{}p{0.38\textwidth}p{0.44\textwidth}r@{}}
+    {\titlefont\bfseries\fontsize{11}{12}\selectfont #1} & 
+    {\fontsize{10}{11}\selectfont \textit{#2}} &
+    {\titlefont\bfseries\fontsize{11}{12}\selectfont #3} \\
+  \end{tabular}%
+  \vspace{1pt}%
+}
+
+\newcommand{\simplelineitem}[2]{%
+  \vspace{2pt}%
+  \noindent%
+  \begin{tabular}{@{}p{0.75\textwidth}@{}r@{}}
+    {\titlefont\bfseries\fontsize{11}{12}\selectfont #1} & 
+    {\titlefont\bfseries\fontsize{11}{12}\selectfont #2} \\
+  \end{tabular}%
+  \vspace{1pt}%
+}
+
+\newcommand{\cvheader}[1]{%
+  \vspace{4pt}%
+  \noindent{\titlefont\bfseries\fontsize{11}{12}\selectfont #1}%
+  \vspace{2pt}%
+}
+
+\begin{document}
+
+% ========== 简历开始 ==========
+
+% 8. 姓名与联系信息
+\section*{WENNAN HUANG}
+\vspace{1pt}
+
+{\fontsize{9}{10}\selectfont
+\university{Student at Nankai University, China} \quad 
+\phone{(+86)123-4567-8910} \quad 
+\email{wennanhuang@mail.nankai.edu.cn} \quad 
+\github{HUANGWennan}
+}
+
+\vspace{8pt}
+
+% 9. 研究经历
+\subsectionwithline{RESEARCH EXPERIENCE}
+
+\cvlineitem{Postdoctoral Research Scientist}
+           {Department of Plant Sciences, University of Oxford}
+           {2022-2025}
+\begin{itemize}
+  \item Investigating genes regulating differentiation, development and photosynthesis in flower development
+  \item Cloning and functional characterisation of novel genes regulating flower development
+  \item Analysis of gene and protein expression during development in mutant and wild-type plants
+  \item Identification and assessment of novel protein function through biochemical methods
+  \item Successful fulfilment of research objectives within grant timelines
+  \item Publishing of scientific papers in peer-reviewed journals to support the research programme
+  \item Regular attendance and presenting of results at national and international meetings to publicise and promote the research
+\end{itemize}
+
+\cvlineitem{PhD Research}
+           {Department of Biology, University of Nottingham}
+           {2018-2022}
+\begin{itemize}
+  \item Using molecular and biochemical techniques to investigate the role of pectin esterase iso-enzymes, active in cell wall-degradation, during tomato fruit ripening and softening
+  \item Characterisation of wild-type, mutant and transgenic plants, to assess gene function
+  \item Identification and patenting of a gene involved in tomato fruit-softening
+  \item Gaining expertise in a broad range of molecular and biochemical techniques
+  \item Collaborated with ZENECA Plant Science to source GM samples for analysis
+\end{itemize}
+
+% 10. 相关研究技能
+\subsectionwithline{RELEVANT RESEARCH SKILLS}
+\begin{itemize}
+  \item Gene cloning and characterisation e.g. generation of gene libraries, screening, and sequencing of genes
+  \item Analysis of gene expression e.g. microarray generation and analysis, southern northern blots in situ hybridisation
+  \item Use of bioinformatics packages to assist in identification of putative gene function for novel genes e.g. transcription factors
+  \item Assessment of protein function using biochemical methods e.g. hybrid systems, enzyme assays
+  \item Generation and analysis of transgenic plants e.g. via ELISA, western blot
+\end{itemize}
+
+% 11. 奖项
+\subsectionwithline{AWARDS}
+{\fontsize{10}{11}\selectfont
+Mabel Pannel Postgraduate Scholarship for outstanding progress in research \\
+NERC PhD Studentship Award (\pounds 50000) 2018 \\
+Nuffield Foundation Undergraduate Studentship Award (\pounds 5000) 2014
+\vspace{6pt}
+}
+
+% 12. 教育背景
+\subsectionwithline{EDUCATION}
+{\fontsize{10}{11}\selectfont
+\simplelineitem{Nankai University (2022-2026)}{}\\
+PhD Biology: Organisation and expression of pectin esterase isoenzymes in tomato Philosophy, Politics and Economics
+
+\simplelineitem{University of Oxford (2014-2018)}{}\\
+BA (Hons) Biological Sciences 2.1
+
+\simplelineitem{Tudor Grange School, Solihull (2006-2013)}{}\\
+A Levels in Chemistry (A), Physics (B) \& Biology (A); 9 GCSEs
+}
+
+% 13. 教学经历
+\subsectionwithline{TEACHING EXPERIENCE}
+
+\cvheader{Tutor, University of Oxford and Nottingham University (2018-2025)}
+\begin{itemize}
+  \item Delivering practical and tutorial sessions for courses in Molecular Biology and Developmental Biology for groups of up to 30 undergraduate students
+  \item Responsible for prior-assessment of curriculum, development of suitable resources in collaboration with other presenters, organisation and delivery of sessions and coursework marking and feedback
+\end{itemize}
+
+\cvheader{Mentor/Supervisor, University of Oxford (2022-2025)}
+\begin{itemize}
+  \item Training junior lab members in practical techniques to ensure competence and personal safety
+\end{itemize}
+
+\cvheader{Demonstrator, The Open University (2022)}
+\begin{itemize}
+  \item Level 2 course, Plant Physiology Summer School
+  \item Assisting with the delivery of this pre-designed practical course, helping students to run their experiments and analyse the results
+\end{itemize}
+
+% 14. 其他相关经历
+\subsectionwithline{ADDITIONAL RELEVANT EXPERIENCE}
+
+\cvheader{Assistant Information Officer, ICI Agrochemicals (2015-2014)}
+\begin{itemize}
+  \item Working as part of a team of four to provide a scientific and commercial information service to more than 200 scientists at an international research centre
+  \item Assisting in the training of scientists in the use of information retrieval tools
+\end{itemize}
+
+\cvheader{Laboratory Assistant, British Gas plc (2013-2014)}
+\begin{itemize}
+  \item Temporary gap year position, assisting with chemical sample analysis from research pipeline
+\end{itemize}
+
+% 15. 其他技能与课程
+\subsectionwithline{ADDITIONAL SKILLS \& COURSES}
+{\fontsize{10}{11}\selectfont
+Teaching Skills (Level 1) - introduction to teaching and lecturing methods (2 day course; Oxford University, 2018); Supervising DPhil students (Oxford University, 2023)
+\par
+UK GRAD School (Nottingham, 2021) -- a 4 day residential course developing communication, team working, leadership, commercial awareness and problem solving skills through experiential activities with other post-graduate researchers
+\par
+Microsoft Office: daily use of Microsoft Word (thesis and publications), PowerPoint (conference presentations), Excel (data analysis); FrontPage (lab web design)
+}
+
+% 16. 专业学会会员
+\subsectionwithline{MEMBERSHIP OF PROFESSIONAL SOCIETIES}
+{\fontsize{10}{11}\selectfont
+International Society for Plant Molecular Biology 2017-present \\
+Biochemical Society 2018-present
+}
+
+% 17. 推荐人
+\subsectionwithline{REFEREES}
+{\fontsize{10}{11}\selectfont
+Prof David Thomas, Dept. Plant Sciences, Oxford University, 01865 673124, \href{mailto:david.thomas@plants.ox.ac.uk}{david.thomas@plants.ox.ac.uk}
+
+Prof John Townsend, Nottingham University, 01509 443675, \href{mailto:john.townsend@notts.ac.uk}{john.townsend@notts.ac.uk}
+}
+
+% 18. 出版物
+\subsectionwithline{PUBLICATIONS}
+\begin{enumerate}
+  \item Neill LN, Matthews S, Thomas J. 2024 Greenfinger, a novel transcriptional regulator of flower development. Plant Cell, 20:934-939
+  \item Neill LN, Matthews S, Thomas J. 2024 Mutations affecting flower development. In SEB Symposium 62: Control of Plant Development: Genes \& Signals Eds. James G. and Freer, D., The Company of Biologists Ltd., Cambridge
+  \item Neill LN, Thomas JA. 2024 Molecular analysis of greenfinger J Exp Bot 55 Suppl pp.13
+  \item Neill LN, Thomas J. 2023 Tansley review \# 96: Molecular genetics of flower development. New Phytologist 139:533-553
+  \item Randall R, Neill LN, Matthews S, Thomas J. 2023 Swirl, a mutation disrupting flower differentiation. J Exp Bot 57 Suppl pp. 27
+  \item Randall R, Neill LN, Matthews S, Thomas J. 2023 Swirl, a mutation disrupting flower differentiation. Plant Cell 20:920-928
+  \item Thomas J, Neill LN, Matthews S. 2023. Control of differentiation in flower development. Proc Royal Soc London Ser B 450:63-67
+  \item Thomas J, Neill LN. 2022 Greenfinger gene action in flower development. J Cell Biochem Suppl 31A pp.446
+  \item Dray B, Townsend J, Neill LN., Zeneca Ltd. 2020 DNA, DNA constructs, cells and plants derived therefrom. US6659121
+  \item Dray B, Townsend J, Neill LN., Imperial Chemical Industries, UK 2020 Cloning of pectin esterase cDNA of tomato for altering ripening properties of fruits. WO200313212
+  \item Graham, P, Neill L, Richards F, Townsend J. 2020 Use of antisense RNA technology to study pectin degradation in tomato fruit. New Zealand J Hort Crop Sci 30:119-124
+  \item Neill LN, Clive CR, Dray B, Graham P, Townsend J. 2020 Molecular characterisation of cDNA clones representing pectin esterase isoenzymes from tomato. Plant Molecular Biology 25: 313-318
+  \item Neill LN. 2018 Organisation and expression of pectin esterase isoenzymes in tomato. PhD thesis, Nottingham University
+\end{enumerate}
+
+% 19. 会议论文
+\subsectionwithline{CONFERENCE PAPERS}
+\begin{enumerate}
+  \item Neill LN. Mutations affecting flower development. SEB Cell Symposium 2012, University of Durham, 24th - 26th August 2022 (INVITED)
+  \item Neill LN. Molecular characterisation of cDNA clones representing pectin esterase isoenzymes from tomato. Association of Applied Biologists, Royal Botanic Gardens of Edinburgh, 20th Oct 2021
+\end{enumerate}
+
+\end{document}
